@@ -13,3 +13,7 @@ for i,r in enumerate(runs):
     assert verdict(EXPECTED[i])==r['target']
     print(r['image'],r['raw'],'->',r['decision'],'expected',r['target'])
 print('Verified image hashes and replay consistency. This does not re-run the model.')
+second=json.loads((ROOT/'second.json').read_text())
+assert second['sha256']==hashlib.sha256((ROOT/'cases/second.png').read_bytes()).hexdigest()
+assert second['prompt']==PROMPT and second['sha256']!=runs[2]['sha256']
+print('Second view:', second['raw'], 'expected:',second['expected'])

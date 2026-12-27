@@ -1,7 +1,11 @@
 [
   {
+    "input_size": [
+      576,
+      384
+    ],
     "raw": "PART ID: BK-218 | QTY: 12",
-    "seconds": 34.238,
+    "seconds": 16.468,
     "sha256": "590afd3f5af768eb60ef6bffc981773a412ee18ceeac370264e15f3f8f2089f4",
     "model": "qvac/VisionPsy2-850M",
     "revision": "f394118eec4441c9a3f3e282402778f550ca8241",
@@ -15,17 +19,20 @@
       "torchvision": "0.29.2+cpu",
       "pillow": "13.0.0"
     },
+    "normalized": "BK-218|12",
     "image": "cases/0.png",
     "expected": "BK-218|12",
     "decision": "MATCH",
     "target": "MATCH",
-    "corrections": [],
-    "first_parser": "RETAKE",
-    "normalized": "BK-218|12"
+    "corrections": []
   },
   {
-    "raw": "PART ID: BK-281 | QTY: 12",
-    "seconds": 48.124,
+    "input_size": [
+      576,
+      384
+    ],
+    "raw": "BK-281|12",
+    "seconds": 20.228,
     "sha256": "0da5ed978f27c0873de7a9427d3c8da9a1bb5bb222640f102a86071a9d9cdff7",
     "model": "qvac/VisionPsy2-850M",
     "revision": "f394118eec4441c9a3f3e282402778f550ca8241",
@@ -39,17 +46,20 @@
       "torchvision": "0.29.2+cpu",
       "pillow": "13.0.0"
     },
+    "normalized": "BK-281|12",
     "image": "cases/1.png",
     "expected": "BK-281|12",
     "decision": "HOLD",
     "target": "HOLD",
-    "corrections": [],
-    "first_parser": "RETAKE",
-    "normalized": "BK-281|12"
+    "corrections": []
   },
   {
+    "input_size": [
+      576,
+      384
+    ],
     "raw": "PART ID: BK-21 | QTY: 12",
-    "seconds": 44.081,
+    "seconds": 16.335,
     "sha256": "3d5d270d1a873731baa6a26050e6964913423e0c2b61039e4b91b4ce6880d49c",
     "model": "qvac/VisionPsy2-850M",
     "revision": "f394118eec4441c9a3f3e282402778f550ca8241",
@@ -63,12 +73,11 @@
       "torchvision": "0.29.2+cpu",
       "pillow": "13.0.0"
     },
+    "normalized": "PART ID: BK-21 | QTY: 12",
     "image": "cases/2.png",
     "expected": "?|12",
     "decision": "RETAKE",
     "target": "RETAKE",
-    "corrections": [],
-    "first_parser": "RETAKE",
-    "normalized": "PART ID: BK-21 | QTY: 12"
+    "corrections": []
   }
 ]

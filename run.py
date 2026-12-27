@@ -43,7 +43,7 @@ def scan(data):
     if pic.width*pic.height>18000000:
         raise ValueError('Image too large')
     pic=ImageOps.exif_transpose(pic).convert('RGB')
-    pic.thumbnail((1280,1280))
+    pic.thumbnail((576,576))
     proc,model=load()
     start=time.perf_counter()
     chat=[{'role':'user','content':[{'type':'image','image':pic},{'type':'text','text':PROMPT}]}]
@@ -52,7 +52,7 @@ def scan(data):
     with torch.inference_mode():
         output=model.generate(**inputs,max_new_tokens=40,do_sample=False)
     raw=proc.batch_decode(output[:,inputs['input_ids'].shape[1]:],skip_special_tokens=True)[0]
-    return dict(raw=raw,seconds=round(time.perf_counter()-start,3),sha256=hashlib.sha256(data).hexdigest(),
+    return dict(input_size=pic.size,raw=raw,seconds=round(time.perf_counter()-start,3),sha256=hashlib.sha256(data).hexdigest(),
                 model=MODEL,revision=REV if 'KIT_MODEL' not in os.environ else 'local checkpoint',
                 prompt=PROMPT,device=str(model.device),dtype=str(model.dtype),system=platform.platform(),
                 packages={p:version(p) for p in ['transformers','torch','torchvision','pillow']})
@@ -67,6 +67,9 @@ def batch():
         records.append(result)
         print(name,result['raw'],result['decision'],flush=True)
     (ROOT/'runs.json').write_text(json.dumps(records,indent=2))
+    second=scan((ROOT/'cases/second.png').read_bytes())
+    second.update(image='cases/second.png', expected='BK-218|12')
+    (ROOT/'second.json').write_text(json.dumps(second,indent=2))
     report_for(records)
 
 def report_for(records):
@@ -86,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
     def do_GET(self):
         name=self.path[1:] or 'index.html'
-        if name not in ['index.html','runs.json','cases/0.png','cases/1.png','cases/2.png'] or not (ROOT/name).is_file():
+        if name not in ['index.html','second.json','cases/second.png','runs.json','cases/0.png','cases/1.png','cases/2.png'] or not (ROOT/name).is_file():
             return self.send_error(404)
         self.send(200,{'html':'text/html; charset=utf-8','json':'application/json','png':'image/png'}[name.split('.')[-1]],(ROOT/name).read_bytes())
     def do_POST(self):

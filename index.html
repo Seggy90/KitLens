@@ -1,12 +1,18 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>KitLens · Receiving desk</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#142a27;font:15px system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#102f2a;color:white;padding:17px 6vw}strong{font-size:24px;letter-spacing:-1px}strong i{color:#cbfb58;font-style:normal}main{max-width:1180px;margin:auto;padding:30px 4%}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;margin:0 0 18px}small,label{font-size:12px;font-weight:650;letter-spacing:.06em}nav{justify-content:start;margin-bottom:18px}button,.upload{font:600 14px system-ui;padding:12px 17px;background:white;border:1px solid #ccd3cb;border-radius:9px;color:inherit;cursor:pointer}button.active,button:hover,.upload:hover{background:#163d35;color:white}button:disabled{opacity:.5;cursor:wait}section{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}article{padding:22px;background:white;border-radius:16px;border:1px solid #d9dfd6;min-width:0}img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#172421;border-radius:10px;margin:18px 0}input{width:100%;border:1px solid #c5cfc8;border-radius:8px;padding:12px;font:bold 20px monospace;color:inherit;margin:7px 0}label{flex:2}label+label{flex:1}#run{background:#c6f560;color:#173b2b;width:100%;border:0;padding:16px}#run:hover{background:#a5dc37}#status{padding:17px;background:#eef1eb;border-radius:10px;margin:18px 0;line-height:1.55}#status b{display:block;font-size:22px}#status.HOLD{background:#ffded5}#status.MATCH{background:#dcf7ca}#status.RETAKE{background:#fff0bc}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172e2b;color:#e0ffac;padding:15px;border-radius:8px;min-height:52px}summary{cursor:pointer;font-weight:600;margin:15px 0}p{color:#52635c;font-size:14px;line-height:1.5}#note{font-size:13px}a{color:inherit}header small{color:#ceeadb}@media(max-width:780px){section{grid-template-columns:1fr}article{padding:15px}main{padding-top:18px}nav button{padding:10px}header small{font-size:10px}}
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#142a27;font:15px system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#102f2a;color:white;padding:17px 6vw}strong{font-size:24px;letter-spacing:-1px}strong i{color:#cbfb58;font-style:normal}main{max-width:1180px;margin:auto;padding:30px 4%}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;margin:0 0 18px}small,label{font-size:12px;font-weight:650;letter-spacing:.06em}nav{justify-content:start;margin-bottom:18px}button,.upload{font:600 14px system-ui;padding:12px 17px;background:white;border:1px solid #ccd3cb;border-radius:9px;color:inherit;cursor:pointer}button.active,button:hover,.upload:hover{background:#163d35;color:white}button:disabled{opacity:.5;cursor:wait}section{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}article{padding:22px;background:white;border-radius:16px;border:1px solid #d9dfd6;min-width:0}img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#172421;border-radius:10px;margin:18px 0}input{width:100%;border:1px solid #c5cfc8;border-radius:8px;padding:12px;font:bold 20px monospace;color:inherit;margin:7px 0}label{flex:2}label+label{flex:1}#run{background:#c6f560;color:#173b2b;width:100%;border:0;padding:16px}#run:hover{background:#a5dc37}#status{padding:17px;background:#eef1eb;border-radius:10px;margin:18px 0;line-height:1.55}#status b{display:block;font-size:22px}#status.REVIEW{background:#d9e6ff}#status.HOLD{background:#ffded5}#status.MATCH{background:#dcf7ca}#status.RETAKE{background:#fff0bc}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172e2b;color:#e0ffac;padding:15px;border-radius:8px;min-height:52px}summary{cursor:pointer;font-weight:600;margin:15px 0}p{color:#52635c;font-size:14px;line-height:1.5}#note{font-size:13px}a{color:inherit}header small{color:#ceeadb}@media(max-width:780px){section{grid-template-columns:1fr}article{padding:15px}main{padding-top:18px}nav button{padding:10px}header small{font-size:10px}}
+#pair{padding-top:16px;border-top:1px solid #ddd}#pair button{margin:6px 4px 0 0}#pair img{max-height:300px}button:focus-visible,input:focus-visible{outline:3px solid #198964}#why{overflow-wrap:anywhere}
 </style>
 <header><strong><i>◈</i> KitLens</strong><small id=mode></small></header>
 <main><h1>Check a delivery</h1>
 <nav><button>Box A</button><button>Box B</button><button>Box C</button><button id=upload>＋ Add photo</button><input id=file type=file accept="image/png,image/jpeg,image/webp" hidden></nav>
 <section><article><div class=line><small>PARCEL LABEL</small><small id=source></small></div>
-<img id=pic alt="Received parcel label"><button id=run>Read label with VisionPsy2</button><p id=note></p></article>
+<img id=pic alt="Received parcel label"><button id=run>Read label with VisionPsy2</button><p id=note></p>
+<div id=pair><small>SECOND VIEW • SAME PARCEL</small><p id=hint>Keep both readings to catch conflicts.</p>
+<button id=sample>Reveal uncovered label</button><button id=attach>Scan a second photo</button>
+<input hidden id=extra type=file accept="image/png,image/jpeg,image/webp">
+<button id=reset hidden>Remove second view</button><div id=proof hidden>
+<img id=other alt="Second view of this parcel"><small>SECOND MODEL ANSWER</small><pre id=answer></pre></div></div></article>
 <article><small>PURCHASE ORDER</small><div class=line style="margin-top:12px"><label>PART ID<input id=part value=BK-218 maxlength=6></label><label>QTY<input id=qty value=12 type=number min=1 max=99999></label></div>
 <div id=status aria-live=polite><b id=decision>Awaiting scan</b><span id=why></span></div>
 <small id=origin>ORIGINAL ANSWER</small><pre id=raw>—</pre>
@@ -17,21 +23,64 @@
 const el=id=>document.getElementById(id),local=location.origin==='http://127.0.0.1:8765',buttons=[...document.querySelectorAll('nav button')];
 let cases=window.KIT_RUNS||[],current=0,record={},changes=[],ticket=0,photo;
 el('mode').textContent=local?'LOCAL • VISIONPSY2 850M':'OFFLINE • EVIDENCE VIEWER';
+
+let second=null, otherURL='', sampleData=window.KIT_SECOND, busy=false;
+function read(v){return v?.trim().match(/^(?:PART ID:\s*)?([A-Z]{2}-[0-9]{3})\s*\|\s*(?:QTY:\s*)?([1-9][0-9]{0,4})$/)}
+function clearPair(){
+ if(otherURL) URL.revokeObjectURL(otherURL);
+ otherURL='';second=null;el('other').removeAttribute('src');el('answer').textContent='';
+ el('hint').textContent='Keep both readings to catch conflicts.';
+}
+function pairView(data,url){
+ second=data;el('other').src=url;el('answer').textContent=data.raw;
+ el('hint').textContent='Second view • '+data.seconds+' s. Check both photos before acting.';render()
+}
+el('sample').onclick=()=>pairView(sampleData,window.KIT_SECOND_IMG||'cases/second.png');
+el('reset').onclick=()=>{clearPair();changes=[];el('edit').value='';render()};
+el('attach').onclick=()=>el('extra').click();
+el('extra').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file||busy)return;
+ if(file.size>8000000||!['image/png','image/jpeg','image/webp'].includes(file.type))return alert('Choose a JPG, PNG or WebP up to 8 MB.');
+ const key=++ticket;busy=true;render();el('hint').textContent='Reading a second photo locally…';
+ try{
+  const r=await fetch('/scan',{method:'POST',headers:{'X-KitLens':'1'},body:file});
+  if(!r.ok)throw Error();
+  const data=await r.json();if(key!==ticket)return;
+  otherURL=URL.createObjectURL(file);pairView(data,otherURL)
+ }catch{if(key===ticket)el('hint').textContent='Second scan failed. No second reading recorded.'}
+ finally{if(key===ticket){busy=false;render()}}
+};
 function render(){
  let id=el('part').value.trim(),qty=el('qty').value,v=changes.at(-1)??record.raw;
- let m=v?.trim().match(/^(?:PART ID:\s*)?([A-Z]{2}-[0-9]{3})\s*\|\s*(?:QTY:\s*)?([1-9][0-9]{0,4})$/),state='Awaiting scan',why='Read the parcel or enter a manual review.';
+ let m=read(v),state='Awaiting scan',why='Read the parcel or enter a manual review.';
  if(!/^[A-Z]{2}-[0-9]{3}$/.test(id)||!(/^[1-9][0-9]{0,4}$/).test(qty)){state='Check order';why='Use AA-123 format and a positive whole quantity.'}
  else if(v!==undefined){
  if(!m){state='RETAKE';why='Missing or unclear reading. Uncover the label and take another photo.'}
  else{let diffs=[];if(m[1]!==id)diffs.push('Part '+m[1]+' instead of '+id);if(m[2]!==qty)diffs.push('Quantity '+m[2]+' instead of '+qty);
  state=diffs.length?'HOLD':'MATCH';why=diffs.join(' · ')||'Part ID and quantity agree with the order.'}}
+ el('proof').hidden=el('reset').hidden=!second;
+ el('sample').hidden=busy||current!==2||!sampleData||!!second||record.sha256!==cases[2]?.sha256||!record.sha256;
+ el('attach').hidden=!local||!record.sha256||!!second;
+ el('pair').hidden=!second&&el('attach').hidden&&el('sample').hidden;
+ for(let k of ['attach','run','apply','unclear'])el(k).disabled=busy;
+ if(second&&state!=='Check order'){
+   let a=read(record.raw),b=read(second.raw);
+   if(record.sha256===second.sha256){state='RETAKE';why='Duplicate file. Take a different photo.'}
+   else if(!b){state='RETAKE';why='Second label is incomplete.'}
+   else if(a&&(a[1]!==b[1]||a[2]!==b[2])){state='HOLD';why='Conflicting readings. Keep this parcel aside.'}
+   else if(b[1]!==id||b[2]!==qty){state='HOLD';why='Second view differs from the order.'}
+   else if(!a&&!changes.length){state='REVIEW';why='Only the second view matches. Verify it visually and record your reading.'}
+   else if(state==='MATCH')why=a?'Both readings agree with this order.':'Second view and manual review agree with this order.';
+ }
+ if(busy){state='Scanning…';why='Waiting for local inference.'}
  el('decision').textContent=state;el('status').className=state;el('why').textContent=(changes.length?'Manual review · '+changes.at(-1)+' · ':'')+why;
  el('raw').textContent=record.raw??'—';el('origin').textContent=record.raw!==undefined?'ORIGINAL ANSWER • '+record.seconds+' s':'NO MODEL ANSWER';
  el('apply').textContent=changes.length?'Update review ('+changes.length+')':'Record manual review';
- el('save').disabled=v===undefined;
+ el('save').disabled=busy||v===undefined||state==='Check order';
 }
 function choose(i){
- ++ticket;current=i;record=cases[i]||{};changes=[];el('edit').value='';el('review').open=false;
+ ++ticket;busy=false;clearPair();current=i;record=cases[i]||{};changes=[];el('edit').value='';el('review').open=false;
  buttons.forEach((b,j)=>b.classList.toggle('active',j===i));el('pic').src=i===3?photo:'cases/'+i+'.png';
  el('source').textContent=i===3?'YOUR PHOTO':'SYNTHETIC • '+String.fromCharCode(65+i);
  el('unclear').disabled=el('apply').disabled=false;el('run').hidden=!local;el('run').disabled=false;
@@ -41,14 +90,15 @@ function choose(i){
 buttons.slice(0,3).forEach((b,i)=>b.onclick=()=>choose(i));
 el('upload').onclick=()=>el('file').click();
 el('file').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>8000000||!['image/png','image/jpeg','image/webp'].includes(f.type))return alert('Use PNG, JPEG or WebP up to 8 MB.');if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);choose(3);e.target.value=''};
-el('run').onclick=async()=>{let key=++ticket;el('run').disabled=true;el('note').textContent='Reading locally…';record={};changes=[];el('edit').value='';el('unclear').disabled=el('apply').disabled=true;render();
+el('run').onclick=async()=>{let key=++ticket;busy=true;clearPair();el('run').disabled=true;el('note').textContent='Reading locally…';record={};changes=[];el('edit').value='';el('unclear').disabled=el('apply').disabled=true;render();
 try{let blob=await (await fetch(el('pic').src)).blob(),r=await fetch('/scan',{method:'POST',headers:{'X-KitLens':'1'},body:blob});if(!r.ok)throw Error();let data=await r.json();if(key!==ticket)return;record=data;el('note').textContent='Live inference completed. Only the photo was sent to the local model.'}
 catch{if(key===ticket)el('note').textContent='Scan failed. Check the terminal and image format. No prediction made.'}
-finally{if(key===ticket){el('run').disabled=false;render()}el('unclear').disabled=el('apply').disabled=false}};
+finally{if(key===ticket){busy=false;render()}}};
 el('unclear').onclick=()=>{changes.push('?|?');el('edit').value='? | ?';render()};
 el('apply').onclick=()=>{let t=el('edit').value.trim();if(t){changes.push(t);render()}};
 el('part').oninput=el('qty').oninput=render;
-el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({scan:record,manual_edits:changes,order:[el('part').value,el('qty').value],final:el('decision').textContent},null,2)],{type:'application/json'}));a.download='kitlens-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({scan:record,second_view:second,reason:el("why").textContent,manual_edits:changes,order:[el('part').value,el('qty').value],final:el('decision').textContent},null,2)],{type:'application/json'}));a.download='kitlens-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 choose(0);
+if(local)fetch('/second.json').then(r=>r.json()).then(data=>{sampleData=data;render()}).catch(()=>{});
 if(local)fetch('/runs.json').then(r=>r.json()).then(data=>{cases=data;if(ticket===1&&!changes.length)choose(0)}).catch(()=>{});
 </script></html>

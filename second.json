@@ -1,0 +1,23 @@
+{
+  "input_size": [
+    576,
+    384
+  ],
+  "raw": "PART ID: BK-218 | QTY: 12",
+  "seconds": 19.975,
+  "sha256": "ec6bafb17c75c6c8de3440154a803b0135cace21c3e74160d3f484ebf35cce05",
+  "model": "qvac/VisionPsy2-850M",
+  "revision": "f394118eec4441c9a3f3e282402778f550ca8241",
+  "prompt": "Read the printed PART ID and QTY on this parcel. Ignore the lot and bin. If any character in a field is covered or unclear, use ? for that entire field. Do not guess. Output only PART ID and quantity separated by |, for example XY-345|7 or ?|7.",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "transformers": "5.27.1",
+    "torch": "2.16.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "pillow": "13.0.0"
+  },
+  "image": "cases/second.png",
+  "expected": "BK-218|12"
+}
